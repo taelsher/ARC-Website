@@ -297,14 +297,14 @@ export const people: Person[] = [
     ],
     sections: ["undergrad"],
   },
-  {
-    id: "zantua",
-    name: "Jann Tyler Zantua",
-    photo: "/Media_1/portraits/Isidore.jpg",
-    researchInterests: "Antenna design and simulation.",
-    linkedin: "https://www.linkedin.com/in/jann-tyler-zantua-673b3135b/",
-    sections: ["undergrad"],
-  },
+  // {
+  //   id: "zantua",
+  //   name: "Jann Tyler Zantua",
+  //   photo: "/Media_1/portraits/Isidore.jpg",
+  //   researchInterests: "Antenna design and simulation.",
+  //   linkedin: "https://www.linkedin.com/in/jann-tyler-zantua-673b3135b/",
+  //   sections: ["undergrad"],
+  // },
 
   // ── PAST FACULTY ──────────────────────────────────────────────────────────────
   {

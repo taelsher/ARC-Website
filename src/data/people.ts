@@ -110,7 +110,7 @@ const peopleData: Person[] = [
       { title: "Underground Mine Localization", href: "/Media_1/research/Jones_mines_0052N_12242.pdf" },
       { title: "Microstrip and CPW Calibration Kit Comparison", href: "/Media_1/research/BCICTS_Jones_BERB_final_updt.pdf.pdf" },
     ],
-    sections: ["phd", "past-ms", "past-undergrad","past-phd"],
+    sections: [ "past-ms", "past-undergrad","past-phd"],
   },
 
   // ── CURRENT MS ────────────────────────────────────────────────────────────────

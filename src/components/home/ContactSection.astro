@@ -1,0 +1,66 @@
+---
+import Section from "../ui/Section.astro";
+import { contact } from "../../data/site";
+---
+
+<Section id="contact" eyebrow="Get In Touch" title="Contact" light>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>📍 {contact.address}</p>
+      <p>🏢 Office: {contact.office}</p>
+      <p>✉️ <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+    </div>
+    <form class="contact-form" action={`mailto:${contact.email}`} method="post" enctype="text/plain">
+      <input name="Name" type="text" placeholder="Name" required class="form-input" />
+      <input name="Email" type="email" placeholder="Email" required class="form-input" />
+      <input name="Subject" type="text" placeholder="Subject" required class="form-input" />
+      <textarea name="Message" placeholder="Message" rows="4" required class="form-input"></textarea>
+      <button type="submit" class="btn btn--primary">Send Message →</button>
+    </form>
+  </div>
+</Section>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  .contact-info {
+    font-size: 0.925rem;
+    line-height: 2;
+    color: var(--color-muted);
+  }
+  .contact-info a { color: var(--color-link); }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: border-color 0.15s;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  textarea.form-input { resize: vertical; min-height: 100px; }
+</style>

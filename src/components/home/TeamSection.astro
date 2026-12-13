@@ -1,0 +1,38 @@
+---
+import Section from "../ui/Section.astro";
+import PeopleSection from "./PeopleSection.astro";
+import { getPeople } from "../../data/people";
+
+const faculty     = getPeople("faculty");
+const phd         = getPeople("phd");
+const ms          = getPeople("ms");
+const undergrad   = getPeople("undergrad");
+const pastFaculty = getPeople("past-faculty");
+const pastPhd     = getPeople("past-phd");
+const pastMs      = getPeople("past-ms");
+const pastUnder   = getPeople("past-undergrad");
+---
+
+<Section id="team" eyebrow="The Group" title="Meet the Team">
+  <PeopleSection title="Faculty" people={faculty} cardSize="faculty" columns={1} />
+  <hr class="divider" />
+  <PeopleSection title="PhD Candidates" people={phd} columns={2} />
+  <hr class="divider" />
+  <PeopleSection title="Masters Students" people={ms} columns={2} />
+  <hr class="divider" />
+  <PeopleSection title="Undergraduate Students" people={undergrad} columns={2} />
+
+  <!-- Past Members collapsible -->
+  <details class="past-group">
+    <summary>Past Members</summary>
+    <div class="past-group__body">
+      <PeopleSection title="Past Co-Director" people={pastFaculty} cardSize="faculty" columns={1} />
+      <hr class="divider" />
+      <PeopleSection title="Graduated PhD Students" people={pastPhd} columns={2} />
+      <hr class="divider" />
+      <PeopleSection title="Graduated Masters Students" people={pastMs} columns={2} />
+      <hr class="divider" />
+      <PeopleSection title="Graduated Undergraduate Students" people={pastUnder} columns={2} />
+    </div>
+  </details>
+</Section>

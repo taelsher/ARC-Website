@@ -1,0 +1,79 @@
+---
+// Global image lightbox. Any element with data-lightbox-group, data-lightbox-index,
+// data-src and data-alt opens it; elements sharing a group can be paged through.
+---
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous">‹</button>
+  <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+  <p class="lightbox__caption" id="lightboxCaption"></p>
+  <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next">›</button>
+</div>
+
+<script>
+  const lightbox = document.getElementById("lightbox")!;
+  const lbImg = document.getElementById("lightboxImg") as HTMLImageElement;
+  const lbCaption = document.getElementById("lightboxCaption")!;
+  const lbClose = document.getElementById("lightboxClose")!;
+  const lbPrev = document.getElementById("lightboxPrev")!;
+  const lbNext = document.getElementById("lightboxNext")!;
+
+  let currentGroup: HTMLElement[] = [];
+  let currentIndex = 0;
+
+  function openLightbox(buttons: HTMLElement[], index: number) {
+    currentGroup = buttons;
+    currentIndex = index;
+    showSlide(index);
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function showSlide(index: number) {
+    const btn = currentGroup[index];
+    lbImg.src = btn.dataset.src!;
+    lbImg.alt = btn.dataset.alt!;
+    lbCaption.textContent = btn.dataset.alt!;
+    lbPrev.style.display = currentGroup.length > 1 ? "" : "none";
+    lbNext.style.display = currentGroup.length > 1 ? "" : "none";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  lbClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  lbPrev.addEventListener("click", () => {
+    currentIndex = (currentIndex - 1 + currentGroup.length) % currentGroup.length;
+    showSlide(currentIndex);
+  });
+
+  lbNext.addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % currentGroup.length;
+    showSlide(currentIndex);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") lbPrev.click();
+    if (e.key === "ArrowRight") lbNext.click();
+  });
+
+  // Wire up all thumb buttons
+  document.querySelectorAll<HTMLElement>("[data-lightbox-group]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const group = btn.dataset.lightboxGroup!;
+      const buttons = Array.from(
+        document.querySelectorAll<HTMLElement>(`[data-lightbox-group="${group}"]`),
+      );
+      openLightbox(buttons, parseInt(btn.dataset.lightboxIndex!));
+    });
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+import Section from "../ui/Section.astro";
+import NewsItem from "./NewsItem.astro";
+import { newsYears, getNewsByYear } from "../../data/news";
+
+const currentYear = newsYears[0];
+const currentYearItems = getNewsByYear(currentYear);
+const archiveYears = newsYears.slice(1);
+---
+
+<Section id="news" eyebrow="Latest Updates" title="News">
+  <!-- Current year always visible -->
+  <div class="news-list">
+    {currentYearItems.map((item) => <NewsItem item={item} />)}
+  </div>
+
+  <!-- Archive: one collapsible per year -->
+  <div class="news-archive">
+    <h3 class="news-archive__heading">Archive</h3>
+    {archiveYears.map((year) => (
+      <details class="past-group">
+        <summary>{year}</summary>
+        <div class="past-group__body news-list">
+          {getNewsByYear(year).map((item) => <NewsItem item={item} />)}
+        </div>
+      </details>
+    ))}
+  </div>
+</Section>

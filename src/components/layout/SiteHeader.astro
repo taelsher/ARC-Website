@@ -1,0 +1,80 @@
+---
+import { navLinks } from "../../data/site";
+import { newsItems } from "../../data/news";
+
+// "YYYY-MM" keys for every month that has a news item; used to blink the News link.
+const newsMonths = [
+  ...new Set(
+    newsItems
+      .map((n) => {
+        const iso = String(n.date).match(/^(\d{4})-(\d{2})/);
+        if (iso) return `${iso[1]}-${iso[2]}`;
+        const d = new Date(n.date);
+        if (isNaN(d.getTime())) return null;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      })
+      .filter(Boolean),
+  ),
+];
+---
+
+<header class="site-header">
+  <div class="nav-top container">
+    <a href="/#home" class="nav__logo">
+      <img src="/Media_1/arcLogo_header.png" alt="ARC Research Group" class="nav__logo-img" />
+    </a>
+    <a
+      href="https://electrical.mines.edu/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="nav__ee-logo"
+    >
+      <img src="/Media_1/ee_logo.webp" alt="EE Department" />
+    </a>
+  </div>
+  <nav class="nav-bottom">
+    <div class="container nav-bottom__inner">
+      <ul class="nav__links" id="navLinks">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              id={link.id}
+              data-news-months={link.id === "navNews" ? newsMonths.join(",") : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <button class="nav__toggle" aria-label="Toggle menu" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Mobile nav toggle
+  const toggle = document.getElementById("navToggle");
+  const links = document.getElementById("navLinks");
+  toggle?.addEventListener("click", () => {
+    links?.classList.toggle("nav__links--open");
+    toggle.classList.toggle("nav__toggle--open");
+  });
+  // Close on link click
+  links?.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      links.classList.remove("nav__links--open");
+      toggle?.classList.remove("nav__toggle--open");
+    }),
+  );
+  // Blink "News" if there's an item this month
+  const newsLink = document.getElementById("navNews");
+  if (newsLink) {
+    const now = new Date();
+    const key = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    const months = (newsLink.dataset.newsMonths ?? "").split(",");
+    if (months.includes(key)) newsLink.classList.add("nav__news--blink");
+  }
+</script>

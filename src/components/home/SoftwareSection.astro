@@ -1,0 +1,39 @@
+---
+import Section from "../ui/Section.astro";
+import { softwareLinks } from "../../data/home";
+---
+
+<Section
+  id="software"
+  eyebrow="Open Source Tools"
+  title="Software"
+  lead="Software packages developed by the ARC Lab, freely available for download and use."
+>
+  <ul class="software-list">
+    {softwareLinks.map((link) => (
+      <li><a href={link.href} class="software-link" target="_blank">{link.title}</a></li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .software-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; max-width: 700px; }
+
+  .software-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-link);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .software-link:hover {
+    background: var(--color-accent-light);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+</style>

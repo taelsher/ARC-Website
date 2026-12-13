@@ -1,0 +1,66 @@
+---
+import Section from "../ui/Section.astro";
+import ResearchCard from "./ResearchCard.astro";
+import { researchAreas } from "../../data/home";
+---
+
+<Section id="research" eyebrow="What We Do" title="Research Areas" light>
+  <div class="research-grid">
+    {researchAreas.map((area) => <ResearchCard area={area} />)}
+  </div>
+
+  <!-- Lab capabilities strip -->
+  <div class="promo-strip">
+    <div class="promo-strip__text">
+      <h3>We know design</h3>
+      <p>Our labs house a custom-built anechoic chamber (700 MHz – 18 GHz) for near-field and far-field antenna measurements, alongside industry-standard VNAs, spectrum analyzers, and GPU compute clusters.</p>
+      <a href="#work" class="btn btn--primary">View Gallery</a>
+    </div>
+    <div class="promo-strip__img">
+      <img src="/Media_1/pictures/Chamber_2023.jpg" alt="ARC Anechoic Chamber" />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+    justify-content: center;
+  }
+
+  .promo-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    background: var(--color-navy);
+    border-radius: 12px;
+    padding: 2.5rem;
+    color: white;
+  }
+
+  .promo-strip h3 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+
+  .promo-strip p { color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; line-height: 1.6; }
+
+  .promo-strip__img img {
+    border-radius: 8px;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+  }
+
+  @media (max-width: 680px) {
+    .promo-strip { grid-template-columns: 1fr; }
+    .promo-strip__img { order: -1; }
+    .promo-strip__img img { height: 200px; }
+  }
+</style>

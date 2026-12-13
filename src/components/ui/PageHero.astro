@@ -1,0 +1,69 @@
+---
+// Banner hero for interior pages (used by PageLayout).
+interface Props {
+  title: string;
+  subtitle?: string;
+  image?: string;
+}
+
+const { title, subtitle, image = "/Media_1/pictures/Chamber_2023.jpg" } = Astro.props;
+---
+
+<header class="page-hero" style={`background-image: url("${image}")`}>
+  <div class="page-hero__overlay"></div>
+  <div class="container page-hero__inner">
+    <h1 class="page-hero__title">{title}</h1>
+    {subtitle && <p class="page-hero__sub">{subtitle}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-hero {
+    position: relative;
+    min-height: 45svh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .page-hero { background-attachment: scroll; min-height: 35svh; }
+  }
+
+  .page-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(27, 58, 107, 0.9) 0%, rgba(0,0,0,0.6) 100%);
+  }
+
+  .page-hero__inner {
+    position: relative;
+    padding-block: 5rem 3rem;
+    margin-inline: auto;
+    max-width: 750px;
+    z-index: 1;
+  }
+
+  .page-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .page-hero__sub {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    margin-inline: auto;
+    max-width: 55ch;
+  }
+</style>

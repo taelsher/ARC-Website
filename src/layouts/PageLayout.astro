@@ -1,0 +1,26 @@
+---
+// Layout for interior pages: a banner hero with a title and subtitle, then the page content.
+//
+//   <PageLayout title="Publications" subtitle="...">
+//     <Section light> ... </Section>
+//   </PageLayout>
+import BaseLayout from "./BaseLayout.astro";
+import PageHero from "../components/ui/PageHero.astro";
+import { site } from "../data/site";
+
+interface Props {
+  /** Heading shown in the hero; also used for the browser tab title. */
+  title: string;
+  subtitle?: string;
+  /** Meta description; defaults to the site description. */
+  description?: string;
+  heroImage?: string;
+}
+
+const { title, subtitle, description, heroImage } = Astro.props;
+---
+
+<BaseLayout title={`${title} | ${site.title}`} description={description}>
+  <PageHero title={title} subtitle={subtitle} image={heroImage} />
+  <slot />
+</BaseLayout>

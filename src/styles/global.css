@@ -40,6 +40,10 @@
     padding-inline: 1.5rem;
   }
 
+  /* ─── SECTIONS ──────────────────────────────────────────── */
+  .section { padding-block: var(--section-py); }
+  .section--light { background: #f0ede7; }
+
   /* ─── TYPOGRAPHY HELPERS ────────────────────────────────── */
   .section-eyebrow {
     display: block;

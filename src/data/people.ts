@@ -18,7 +18,7 @@ export type Person = {
   sections: ("faculty" | "phd" | "ms" | "undergrad" | "past-faculty" | "past-phd" | "past-ms" | "past-undergrad")[];
 };
 
-export const people: Person[] = [
+const peopleData: Person[] = [
   // ── FACULTY ──────────────────────────────────────────────────────────────────
   {
     id: "elsherbeni",
@@ -95,7 +95,7 @@ export const people: Person[] = [
       { title: "Optimization of Finite Wideband Steerable Arrays with Non-Uniform Elements", href: "/Media_1/research/jdiener_rjones_isoflux.pdf" },
       { title: "Simulation of Mutual Coupling in Aperiodic Arrays", href: "/Media_1/research/Matt_Dodd_ACES_2024.pdf" },
     ],
-    sections: ["phd"],
+    sections: ["past-phd"],
   },
   {
     id: "rjones",
@@ -110,7 +110,7 @@ export const people: Person[] = [
       { title: "Underground Mine Localization", href: "/Media_1/research/Jones_mines_0052N_12242.pdf" },
       { title: "Microstrip and CPW Calibration Kit Comparison", href: "/Media_1/research/BCICTS_Jones_BERB_final_updt.pdf.pdf" },
     ],
-    sections: ["phd", "past-ms", "past-undergrad"],
+    sections: ["phd", "past-ms", "past-undergrad","past-phd"],
   },
 
   // ── CURRENT MS ────────────────────────────────────────────────────────────────
@@ -284,7 +284,7 @@ export const people: Person[] = [
       { title: "Shielding Material for Reducing EMI", href: "/Media_1/research/Liz_Viceroy.pdf" },
       { title: "Dipole Antenna for Experimental EMI Shielding Effectiveness", href: "/Media_1/research/natalie_fall_symposium.pdf" },
     ],
-    sections: ["undergrad"],
+    sections: ["undergrad","ms"],
   },
   {
     id: "tan",
@@ -581,7 +581,30 @@ export const people: Person[] = [
   },
 ];
 
-// Helper to filter by section
+// ── SORTING ────────────────────────────────────────────────────────────────────
+// People are sorted alphabetically by last name (then first name), so new
+// entries can be added anywhere in the list above. The Director always stays first.
+const nameParts = (name: string) => {
+  const parts = name.replace(/^Dr\.\s+/, "").trim().split(/\s+/);
+  return { first: parts[0] ?? "", last: parts[parts.length - 1] ?? "" };
+};
+
+const rolePriority = (p: Person) => (p.role === "Director" ? 0 : 1);
+
+export function comparePeople(a: Person, b: Person): number {
+  const byRole = rolePriority(a) - rolePriority(b);
+  if (byRole !== 0) return byRole;
+  const na = nameParts(a.name);
+  const nb = nameParts(b.name);
+  return (
+    na.last.localeCompare(nb.last, undefined, { sensitivity: "base" }) ||
+    na.first.localeCompare(nb.first, undefined, { sensitivity: "base" })
+  );
+}
+
+export const people: Person[] = [...peopleData].sort(comparePeople);
+
+// Helper to filter by section (already alphabetized)
 export function getPeople(section: Person["sections"][number]): Person[] {
   return people.filter((p) => p.sections.includes(section));
 }

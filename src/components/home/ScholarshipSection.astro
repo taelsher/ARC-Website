@@ -1,0 +1,94 @@
+---
+import Section from "../ui/Section.astro";
+import { contact } from "../../data/site";
+---
+
+<Section id="scholarship" eyebrow="Funding Opportunities" title="Viceroy Fellowship" light>
+  <div class="scholarship-grid">
+    <div class="scholarship-info">
+      <div class="scholarship-badge">$2,500 / semester + Paid Summer Internship</div>
+      <p>The Viceroy Fellowship is a Colorado Virtual Center program led by UCCS and funded by the Griffiss Institute via the Under Secretary of Defense Research and Engineering.</p>
+      <h4>Requirements</h4>
+      <ul>
+        <li>Current EE undergraduate at Colorado School of Mines with emphasis on antennas &amp; wireless</li>
+        <li>Coursework in Electromagnetics, Antennas, Phased Arrays, Microwave Devices, RFID, or Computational EM</li>
+        <li>Eligible for DoD security clearance</li>
+        <li>Intent to pursue DoD or defense industry employment</li>
+        <li>Participation in research and paid summer internship</li>
+      </ul>
+      <div class="deadline-list">
+        <h4>Upcoming Deadlines</h4>
+        <div class="deadline"><span>Fall 2026</span><strong>April 3, 2026</strong></div>
+      </div>
+      <p class="scholarship-contact">Contact: <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+    </div>
+    <div class="scholarship-apply">
+      <img src="/Media_1/pictures/viceroy.png" alt="Viceroy Fellowship Logo" class="scholarship-logo" />
+      <h4>Before applying, prepare:</h4>
+      <ul>
+        <li>Educational and professional goals (PDF, ≤1 page)</li>
+        <li>Response: significant DoD cybersecurity / EMS challenges (PDF, ≤1 page)</li>
+        <li>Current transcript</li>
+        <li>One recommendation letter</li>
+      </ul>
+      <p class="note">You must be signed in to your @mines.edu Google account to apply.</p>
+      <a href="https://forms.gle/PWXXWCzT1SbKd4dL9" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Apply Online →</a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .scholarship-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .scholarship-grid { grid-template-columns: 1fr; }
+  }
+
+  .scholarship-badge {
+    display: inline-block;
+    background: var(--color-accent);
+    color: white;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  .scholarship-info h4,
+  .scholarship-apply h4 {
+    font-weight: 600;
+    margin: 1rem 0 0.5rem;
+    color: var(--color-navy);
+  }
+
+  .scholarship-info ul,
+  .scholarship-apply ul {
+    padding-left: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    line-height: 1.8;
+  }
+
+  .deadline-list { margin-top: 1rem; }
+
+  .deadline {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--color-border);
+    font-size: 0.875rem;
+  }
+
+  .scholarship-contact { margin-top: 1rem; font-size: 0.875rem; color: var(--color-muted); }
+  .scholarship-contact a { color: var(--color-link); }
+
+  .scholarship-logo { max-width: 200px; margin-bottom: 1rem; }
+
+  .note { font-size: 0.75rem; color: var(--color-muted); margin: 0.75rem 0; font-style: italic; }
+</style>

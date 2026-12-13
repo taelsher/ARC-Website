@@ -1,0 +1,22 @@
+---
+// Standard page section: padded band with a container, optional eyebrow/title/lead.
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  /** Use the light beige background. */
+  light?: boolean;
+}
+
+const { id, eyebrow, title, lead, light = false } = Astro.props;
+---
+
+<section class:list={["section", { "section--light": light }]} id={id}>
+  <div class="container">
+    {eyebrow && <span class="section-eyebrow">{eyebrow}</span>}
+    {title && <h2 class="section-title">{title}</h2>}
+    {lead && <p class="section-lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

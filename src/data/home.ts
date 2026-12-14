@@ -1,16 +1,31 @@
 // Content for the home page sections (hero stats, research areas, gallery).
 
+import { people } from "./people";
+
 export interface Stat {
   value: string;
   label: string;
 }
 
+// Current members = everyone listed as a PhD, MS or undergraduate student.
+const memberCount = people.filter((p) =>
+  p.sections.some((s) => s === "phd" || s === "ms" || s === "undergrad"),
+).length;
+
 export const heroStats: Stat[] = [
-  { value: "21+", label: "Members" },
-  { value: "58+", label: "Projects" },
-  { value: "60+", label: "Publications" },
-  { value: "150+", label: "Meetings" },
+  { value: String(memberCount), label: "Current Members" },
+  { value: "$2.2M+", label: "Funded Research" },
+  { value: "5", label: "PhD Graduates" },
+  { value: "13", label: "MS Graduates" },
+  { value: "114", label: "Journal Publications" },
+  { value: "164", label: "Conference Presentations" },
+  { value: "85", label: "Invited Presentations" },
+  { value: "9", label: "Books" },
+  { value: "7", label: "Book Chapters" },
 ];
+
+/** Caption shown above the stats bar. */
+export const heroStatsCaption = "Over the last 13 years";
 
 export interface ResearchArea {
   icon: string;

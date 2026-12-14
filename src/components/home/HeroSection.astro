@@ -1,5 +1,5 @@
 ---
-import { heroStats } from "../../data/home";
+import { heroStats, heroStatsCaption } from "../../data/home";
 ---
 
 <section class="hero" id="home">
@@ -17,6 +17,7 @@ import { heroStats } from "../../data/home";
     </div>
   </div>
   <div class="hero__stats">
+    <p class="hero__stats-caption">{heroStatsCaption}</p>
     {heroStats.map((stat) => (
       <div class="stat">
         <span class="stat__num">{stat.value}</span>
@@ -92,23 +93,43 @@ import { heroStats } from "../../data/home";
   .hero__stats {
     position: relative;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     background: rgba(27, 58, 107, 0.92);
     backdrop-filter: blur(8px);
     margin-top: auto;
+    padding-bottom: 0.5rem;
   }
 
-  .stat {
-    flex: 1;
+  .hero__stats-caption {
+    flex: 0 0 100%;
     text-align: center;
-    padding: 1.25rem 0.5rem;
-    border-right: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    padding-top: 0.75rem;
+    margin: 0;
   }
-  .stat:last-child { border: none; }
+
+  /* Two rows on desktop: 5 on top, 4 below (centered). */
+  .stat {
+    flex: 0 0 20%;
+    text-align: center;
+    padding: 0.85rem 0.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .stat { flex-basis: 33.333%; }
+  }
+  @media (max-width: 520px) {
+    .stat { flex-basis: 50%; }
+  }
 
   .stat__num {
     display: block;
     font-family: var(--font-display);
-    font-size: 2rem;
+    font-size: 1.75rem;
     color: white;
     line-height: 1;
   }
